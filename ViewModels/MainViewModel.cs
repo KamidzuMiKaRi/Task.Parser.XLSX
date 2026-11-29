@@ -11,7 +11,7 @@ namespace Task.Parser.XLSX.ViewModels;
 
 /// <summary>
 /// Главная модель представления: загрузка .xls в память, изменение строк,
-/// добавление, удаление, фильтрация по столбцам, сохранение отчёта (CSV).
+/// добавление, удаление, фильтрация по столбцам, сохранение отчёта (XML).
 /// Входной файл только читается — все изменения происходят в памяти.
 /// </summary>
 public sealed class MainViewModel : ViewModelBase
@@ -177,15 +177,15 @@ public sealed class MainViewModel : ViewModelBase
         RefreshView();
     }
 
-    /// <summary>Сохраняет отчёт (CSV): заголовки и видимые строки со всеми изменениями.</summary>
+    /// <summary>Сохраняет отчёт (XML Spreadsheet 2003): заголовки и видимые строки со всеми изменениями.</summary>
     private void SaveReport()
     {
         var dialog = new SaveFileDialog
         {
-            Title = "Сохранить отчёт (CSV)",
-            Filter = "CSV (*.csv)|*.csv|Текстовый файл (*.txt)|*.txt",
-            FileName = "отчёт.csv",
-            DefaultExt = ".csv",
+            Title = "Сохранить отчёт (XML)",
+            Filter = "XML Spreadsheet 2003 (*.xml)|*.xml",
+            FileName = "отчёт.xml",
+            DefaultExt = ".xml",
             AddExtension = true,
         };
         if (dialog.ShowDialog() != true)
@@ -195,7 +195,7 @@ public sealed class MainViewModel : ViewModelBase
         {
             // Выгружаются строки, прошедшие фильтры (View), с внесёнными изменениями.
             var rowsToSave = View?.Cast<TableRow>() ?? Rows;
-            CsvReportWriter.Save(dialog.FileName, Headers, rowsToSave);
+            XmlSpreadsheetReportWriter.Save(dialog.FileName, Headers, rowsToSave);
             int count = rowsToSave.Count();
             StatusText = $"Отчёт сохранён: {dialog.FileName} (строк: {count})";
         }
