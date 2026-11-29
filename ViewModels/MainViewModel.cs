@@ -11,7 +11,7 @@ namespace Task.Parser.XLSX.ViewModels;
 
 /// <summary>
 /// Главная модель представления: загрузка .xls в память, изменение строк,
-/// добавление, удаление, фильтрация по столбцам, сохранение отчёта (XML).
+/// добавление, удаление, фильтрация по столбцам, сохранение отчёта (XLS).
 /// Входной файл только читается — все изменения происходят в памяти.
 /// </summary>
 public sealed class MainViewModel : ViewModelBase
@@ -177,15 +177,15 @@ public sealed class MainViewModel : ViewModelBase
         RefreshView();
     }
 
-    /// <summary>Сохраняет отчёт (XML Spreadsheet 2003): заголовки и видимые строки со всеми изменениями.</summary>
+    /// <summary>Сохраняет отчёт (XLS; содержимое — XML Spreadsheet 2003): заголовки и видимые строки со всеми изменениями.</summary>
     private void SaveReport()
     {
         var dialog = new SaveFileDialog
         {
-            Title = "Сохранить отчёт (XML)",
-            Filter = "XML Spreadsheet 2003 (*.xml)|*.xml",
-            FileName = "отчёт.xml",
-            DefaultExt = ".xml",
+            Title = "Сохранить отчёт (XLS)",
+            Filter = "Книга Excel (*.xls)|*.xls",
+            FileName = "отчёт.xls",
+            DefaultExt = ".xls",
             AddExtension = true,
         };
         if (dialog.ShowDialog() != true)
